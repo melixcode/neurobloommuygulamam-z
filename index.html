@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neuroBloom - Konuşma Terapisi Yardımcınız</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F8F9FA;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pb-safe { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+        .rounded-card { border-radius: 24px; }
+    </style>
+</head>
+<body class="max-w-md mx-auto bg-white min-h-screen shadow-xl relative flex flex-col justify-between overflow-x-hidden">
+
+    <main id="app-content" class="flex-1 p-5 pb-safe overflow-y-auto">
+        
+        <section id="screen-home" class="space-y-5 animate-fade-in">
+            <div>
+                <h1 class="text-3xl font-extrabold text-indigo-900 tracking-tight">neuroBloom</h1>
+                <p class="text-sm text-indigo-500 font-medium">Konuşma terapisi yardımcınız</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-purple-200 to-indigo-200 p-5 rounded-card shadow-sm">
+                <h3 class="text-xl font-bold text-indigo-950 flex items-center gap-2">Hoş geldin! 👋</h3>
+                <p class="text-xs text-indigo-800 mt-1" id="current-date">15 Mart 2026, Pazar</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col items-center text-center">
+                    <span class="text-blue-500 text-2xl mb-1"><i class="fa-solid fa-dumbbell"></i></span>
+                    <h4 class="text-2xl font-bold text-gray-800">3/5</h4>
+                    <p class="text-xs text-gray-500">Günlük Hedef</p>
+                </div>
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col items-center text-center">
+                    <span class="text-orange-500 text-2xl mb-1"><i class="fa-solid fa-fire"></i></span>
+                    <h4 class="text-2xl font-bold text-gray-800">7</h4>
+                    <p class="text-xs text-gray-500">Günlük Seri</p>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h3 class="text-lg font-bold text-gray-800">Hızlı Erişim</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="switchTab('exercises')" class="bg-white border border-gray-100 p-4 rounded-card shadow-sm text-left flex flex-col justify-between h-28 hover:scale-[1.02] transition-transform">
+                        <span class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-dumbbell"></i></span>
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Egzersizler</h5>
+                            <p class="text-xxs text-gray-400">Günlük pratik yap</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('games')" class="bg-white border border-gray-100 p-4 rounded-card shadow-sm text-left flex flex-col justify-between h-28 hover:scale-[1.02] transition-transform">
+                        <span class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-gamepad"></i></span>
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Oyunlar</h5>
+                            <p class="text-xxs text-gray-400">Eğlenerek öğren</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('progress')" class="bg-white border border-gray-100 p-4 rounded-card shadow-sm text-left flex flex-col justify-between h-28 hover:scale-[1.02] transition-transform">
+                        <span class="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-lg"><i class="fa-solid fa-chart-line"></i></span>
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">İlerleme</h5>
+                            <p class="text-xxs text-gray-400">Analizlerini gör</p>
+                        </div>
+                    </button>
+                    <button onclick="switchTab('premium')" class="bg-white border border-gray-100 p-4 rounded-card shadow-sm text-left flex flex-col justify-between h-28 hover:scale-[1.02] transition-transform">
+                        <span class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-crown"></i></span>
+                        <div>
+                            <h5 class="font-bold text-gray-800 text-sm">Premium</h5>
+                            <p class="text-xxs text-gray-400">Özel özellikler</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-2xl">
+                        🌸
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h4 class="font-bold text-gray-800">Neurobot</h4>
+                            <span class="text-[10px] bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full font-semibold">Aktif</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-0.5">Küçük adımlar büyük değişimler yaratır! 🎯</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('assistant')" class="text-indigo-600 text-sm font-bold hover:underline whitespace-nowrap">Sohbete başla &gt;</button>
+            </div>
+
+            <div class="bg-gradient-to-br from-teal-50 to-blue-50 p-4 rounded-card shadow-sm space-y-3">
+                <h4 class="font-bold text-gray-800 text-sm">Bugün Nasıl Hissediyorsun?</h4>
+                <p class="text-xs text-gray-500">Ruh halini kaydetmek gelişimini takip etmeni sağlar.</p>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <button onclick="selectMood(this, 'Mutlu')" class="bg-white py-2 rounded-xl border border-gray-100 shadow-sm text-xl hover:scale-105 transition-transform">😊<p class="text-[10px] text-gray-600 font-medium mt-1">Mutlu</p></button>
+                    <button onclick="selectMood(this, 'Sakin')" class="bg-white py-2 rounded-xl border border-gray-100 shadow-sm text-xl hover:scale-105 transition-transform">😌<p class="text-[10px] text-gray-600 font-medium mt-1">Sakin</p></button>
+                    <button onclick="selectMood(this, 'Normal')" class="bg-white py-2 rounded-xl border border-gray-100 shadow-sm text-xl hover:scale-105 transition-transform">😐<p class="text-[10px] text-gray-600 font-medium mt-1">Normal</p></button>
+                    <button onclick="selectMood(this, 'Üzgün')" class="bg-white py-2 rounded-xl border border-gray-100 shadow-sm text-xl hover:scale-105 transition-transform">😢<p class="text-[10px] text-gray-600 font-medium mt-1">Üzgün</p></button>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-teal-400 to-blue-400 p-5 rounded-card text-white shadow-md">
+                <h4 class="font-bold flex items-center gap-2 text-sm">Günün İpucu 💡</h4>
+                <p class="text-xs mt-2 leading-relaxed opacity-95">Konuşmadan önce derin bir nefes al ve rahatla. Sakin bir zihin daha net bir konuşma sağlar.</p>
+            </div>
+        </section>
+
+        <section id="screen-exercises" class="hidden space-y-5 animate-fade-in">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">Egzersizler</h2>
+                <p class="text-xs text-gray-500">Konuşma gelişim basamaklarını tamamla</p>
+            </div>
+            <div class="bg-gray-900 rounded-card p-4 text-white relative h-60 flex flex-col justify-between overflow-hidden shadow-lg">
+                <div class="z-10 bg-black/40 p-2 rounded-lg text-xs self-start"><i class="fa-solid fa-camera mr-2 text-red-500"></i>Canlı Ayna ve Ağız Pozisyon Kılavuzu</div>
+                <div id="camera-placeholder" class="absolute inset-0 flex flex-center justify-center items-center text-center opacity-30 text-6xl">🧑‍⚕️</div>
+                <div class="absolute inset-0 border-4 border-dashed border-teal-400/40 rounded-full m-10 pointer-events-none"></div>
+                <div class="z-10 bg-black/60 p-3 rounded-xl text-center text-xs">Ağzınızı kesikli çizgilere hizalayarak <b>"A"</b> sesini tekrarlayın.</div>
+            </div>
+            <div class="space-y-3">
+                <div class="p-4 bg-white border-2 border-indigo-100 rounded-card flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">🔤</span>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Harf Seviyesi</h4>
+                            <p class="text-xs text-gray-400">B, P, M, R, S Sesleri</p>
+                        </div>
+                    </div>
+                    <span class="text-green-500 text-sm font-bold"><i class="fa-solid fa-circle-check"></i> Tamamlandı</span>
+                </div>
+                <div class="p-4 bg-white border border-gray-100 rounded-card flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xl">🧩</span>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Hece Seviyesi</h4>
+                            <p class="text-xs text-gray-400">BA, BE, RA, RE Hece Blokları</p>
+                        </div>
+                    </div>
+                    <span class="text-indigo-600 text-xs font-bold bg-indigo-50 px-3 py-1 rounded-full">Aktif</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-games" class="hidden space-y-5 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Oyunlar</h2>
+                    <p class="text-xs text-gray-500">Oynayarak konuşma becerini geliştir</p>
+                </div>
+                <div class="bg-amber-100 text-amber-700 font-bold px-3 py-1 rounded-full text-xs flex items-center gap-1">
+                    ⭐ <span id="game-xp-counter">120 XP</span>
+                </div>
+            </div>
+
+            <div id="mini-game-box" class="bg-indigo-900 text-white p-5 rounded-card shadow-md space-y-4 hidden">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold text-teal-300">🚂 HECE TRENİ MİNİ-GAME</span>
+                    <button onclick="closeMiniGame()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i> Kapat</button>
+                </div>
+                <p class="text-center text-lg font-bold">Trenin gelmesi için hangi hece eksik? <br><span class="text-yellow-400 text-2xl">AR_ _ </span></p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="playTurn(true)" class="bg-indigo-700 hover:bg-teal-500 p-3 rounded-xl font-bold transition-colors">BA</button>
+                    <button onclick="playTurn(false)" class="bg-indigo-700 hover:bg-red-500 p-3 rounded-xl font-bold transition-colors">MA</button>
+                    <button onclick="playTurn(false)" class="bg-indigo-700 hover:bg-red-500 p-3 rounded-xl font-bold transition-colors">KA</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col justify-between h-40 text-center">
+                    <div class="text-3xl">🚂</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Hece Treni</h4>
+                        <p class="text-xxs text-gray-400 mt-0.5">+10 XP / doğru</p>
+                    </div>
+                    <button onclick="openMiniGame()" class="bg-amber-400 text-indigo-950 text-xs font-bold py-1.5 rounded-full w-full shadow-sm hover:bg-amber-500">Aktif Oyna</button>
+                </div>
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col justify-between h-40 text-center relative opacity-75">
+                    <div class="text-3xl">🪜</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Hece Basamakları</h4>
+                        <p class="text-xxs text-gray-400 mt-0.5">+10 XP / adım</p>
+                    </div>
+                    <button onclick="checkGameLock()" class="game-lock-btn bg-purple-600 text-white text-xs font-bold py-1.5 rounded-full w-full flex items-center justify-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Kilitli</button>
+                </div>
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col justify-between h-40 text-center relative opacity-75">
+                    <div class="text-3xl">🎣</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Balık Tutma</h4>
+                        <p class="text-xxs text-gray-400 mt-0.5">+10 XP / balık</p>
+                    </div>
+                    <button onclick="checkGameLock()" class="game-lock-btn bg-purple-600 text-white text-xs font-bold py-1.5 rounded-full w-full flex items-center justify-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Kilitli</button>
+                </div>
+                <div class="bg-white border border-gray-100 p-4 rounded-card shadow-sm flex flex-col justify-between h-40 text-center relative opacity-75">
+                    <div class="text-3xl">🎈</div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">Balon Oyunu</h4>
+                        <p class="text-xxs text-gray-400 mt-0.5">+20 XP Bonus</p>
+                    </div>
+                    <button onclick="checkGameLock()" class="game-lock-btn bg-purple-600 text-white text-xs font-bold py-1.5 rounded-full w-full flex items-center justify-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Kilitli</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-assistant" class="hidden space-y-4 animate-fade-in flex flex-col h-[75vh]">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">Neurobot Asistan</h2>
+                <p class="text-xs text-gray-500">Sesli veya yazılı sohbet edin</p>
+            </div>
+            <div class="flex-1 bg-gray-50 rounded-card p-4 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-purple-100 text-indigo-950 p-3 rounded-2xl max-w-[80%] self-start rounded-tl-none">
+                    Merhaba! Bugün konuşma egzersizlerini yapmaya hazır mısın? Harika gidiyorsun! 🌸
+                </div>
+                <div class="bg-blue-500 text-white p-3 rounded-2xl max-w-[80%] ml-auto rounded-tr-none text-right">
+                    Evet hazırım, bugün tren oyununu oynadım!
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="text" placeholder="Neurobot'a mesaj yazın..." class="flex-1 bg-white border border-gray-200 rounded-full px-4 py-3 text-sm focus:outline-none focus:border-indigo-500">
+                <button onclick="simulateMic()" class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center text-lg shadow-md active:scale-95 transition-transform">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="screen-progress" class="hidden space-y-5 animate-fade-in">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">Gelişim Analizi</h2>
+                <p class="text-xs text-gray-500">Gerçek zamanlı terapi istatistikleri</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-4 border border-gray-100 rounded-card shadow-sm">
+                    <p class="text-xxs font-bold text-gray-400 uppercase tracking-wider">Toplam Egzersiz</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">142</h3>
+                </div>
+                <div class="bg-white p-4 border border-gray-100 rounded-card shadow-sm">
+                    <p class="text-xxs font-bold text-gray-400 uppercase tracking-wider">Toplam Süre</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">18s 24dk</h3>
+                </div>
+                <div class="bg-white p-4 border border-gray-100 rounded-card shadow-sm">
+                    <p class="text-xxs font-bold text-gray-400 uppercase tracking-wider">Ortalama / Gün</p>
+                    <h3 class="text-2xl font-black text-gray-800 mt-1">4.2</h3>
+                </div>
+                <div class="bg-white p-4 border border-gray-100 rounded-card shadow-sm">
+                    <p class="text-xxs font-bold text-gray-400 uppercase tracking-wider">İlerleme Oranı</p>
+                    <h3 class="text-2xl font-black text-green-500 mt-1">+35%</h3>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 border border-gray-100 rounded-card shadow-sm space-y-3">
+                <h4 class="font-bold text-gray-800 text-sm">Haftalık Aktivite</h4>
+                <div class="flex items-end justify-between h-24 pt-4 px-2">
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-500 w-4 h-12 rounded-t"></div><span class="text-[10px] text-gray-400">Pzt</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-500 w-4 h-16 rounded-t"></div><span class="text-[10px] text-gray-400">Sal</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-400 w-4 h-8 rounded-t"></div><span class="text-[10px] text-gray-400">Çar</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-500 w-4 h-20 rounded-t"></div><span class="text-[10px] text-gray-400">Per</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-500 w-4 h-14 rounded-t"></div><span class="text-[10px] text-gray-400">Cum</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-300 w-4 h-4 rounded-t"></div><span class="text-[10px] text-gray-400">Cmt</span></div>
+                    <div class="flex flex-col items-center gap-1 w-full"><div class="bg-blue-500 w-4 h-12 rounded-t"></div><span class="text-[10px] text-gray-400">Paz</span></div>
+                </div>
+            </div>
+
+            <div class="bg-green-500 text-white p-5 rounded-card shadow-md space-y-2">
+                <h4 class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie"></i> Haftalık Özet</h4>
+                <div class="text-xs space-y-1 opacity-90 pt-1">
+                    <p>Tamamlanan Egzersiz: <
